@@ -50,18 +50,18 @@ none of the others, and is the cleanest place to start.
 
 ## Install
 
-Versions are the latest releases as of 2026-10-02, and every count below was measured against
+Versions are the latest releases as of 2026-12-14, and every count below was measured against
 them rather than copied forward.
 
 | Repo | Install | Latest | What it is |
 |---|---|---|---|
-| [substrax](https://github.com/avitai/substrax) | `pip install substrax` | 0.1.20 | Training plumbing: process setup, device discovery and sharding, checkpointing, stopping rules, run logging. The bottom of the chain. |
-| [calibrax](https://github.com/avitai/calibrax) | `pip install calibrax` | 0.1.14 | 140 metrics across 20 domains, plus FLOPs, roofline, and energy profiling. The measurement layer. |
-| [datarax](https://github.com/avitai/datarax) | `pip install datarax` | 0.1.17 | Differentiable data pipelines. Gradients flow through preprocessing. |
-| [artifex](https://github.com/avitai/artifex) | `pip install avitai-artifex` | 0.1.15 | Modular generative modeling. Note the package name: bare `artifex` on PyPI is an unrelated project. |
-| [opifex](https://github.com/avitai/opifex) | `pip install opifex` | 0.2.10 | Unified scientific ML. The capstone. |
-| [DiffBio](https://github.com/avitai/DiffBio) | `pip install diffbio` | 0.1.9 | End-to-end differentiable bioinformatics pipelines. |
-| [DiffAV](https://github.com/avitai/DiffAV) | `pip install git+https://github.com/avitai/DiffAV` | unreleased | Physics-informed, RL-aligned autonomous-driving safety evaluation. |
+| [substrax](https://github.com/avitai/substrax) | `pip install substrax` | 0.1.45 | Training plumbing: process setup, device discovery and sharding, checkpointing, stopping rules, run logging. The bottom of the chain. |
+| [calibrax](https://github.com/avitai/calibrax) | `pip install calibrax` | 0.1.31 | 169 metrics across 22 domains, plus FLOPs, roofline, and energy profiling. The measurement layer. |
+| [datarax](https://github.com/avitai/datarax) | `pip install datarax` | 0.1.19 | Differentiable data pipelines. Gradients flow through preprocessing. |
+| [artifex](https://github.com/avitai/artifex) | `pip install avitai-artifex` | 0.1.20 | Modular generative modeling. Note the package name: bare `artifex` on PyPI is an unrelated project. |
+| [opifex](https://github.com/avitai/opifex) | `pip install opifex` | 0.2.22 | Unified scientific ML. The capstone. |
+| [DiffBio](https://github.com/avitai/DiffBio) | `pip install diffbio` | 0.1.14 | End-to-end differentiable bioinformatics pipelines. |
+| [DiffAV](https://github.com/avitai/DiffAV) | `pip install diffav` | 0.1.2 | Physics-informed, RL-aligned autonomous-driving safety evaluation. |
 
 The whole foundation in one line:
 
@@ -78,23 +78,24 @@ pip install substrax calibrax datarax avitai-artifex opifex
   bottom of the chain.
 
 - **[calibrax](https://github.com/avitai/calibrax)** is the shared measurement layer, built on
-  `substrax`. It registers **140 metrics across 20
+  `substrax`. It registers **169 metrics across 22
   domains** (audio, calibration, classification, clustering, distance, divergence, fairness,
   forecasting, general, generative, geometric, graph, image, information, manifold, ranking,
-  segmentation, statistical, text, uncertainty), with representative ones checked against scikit-learn and SciPy references at 1e-6. It
-  also carries timing, GPU and energy monitoring, FLOP counting, roofline analysis and regression
-  detection. Do not take the count on trust:
+  segmentation, seismic, statistical, survival, text, uncertainty), with representative ones
+  checked against scikit-learn and SciPy references at 1e-6. It also carries timing, GPU and
+  energy monitoring, FLOP counting, roofline analysis and regression detection. Do not take the
+  count on trust:
 
   ```python
   from calibrax.metrics import MetricRegistry
-  print(len(MetricRegistry().list_names()))   # 140
+  print(len(MetricRegistry().list_names()))   # 169
   ```
 
 - **[datarax](https://github.com/avitai/datarax)** is a differentiable data-pipeline framework for
   JAX. Every stage is a Flax NNX module, so gradients flow through preprocessing and augmentation
-  rather than stopping at the dataloader. DAG-based execution with caching and differentiable
-  rebatching, multi-device sharding, deterministic O(1)-memory shuffling, and exact mid-epoch
-  resume.
+  rather than stopping at the dataloader. DAG-based execution with field routing and
+  iteration-boundary caching, multi-device sharding, deterministic O(1)-memory shuffling, and
+  exact mid-epoch resume.
 
 - **[artifex](https://github.com/avitai/artifex)** is a modular generative-modeling library. VAEs,
   GANs, diffusion, normalizing flows, energy-based, autoregressive and geometric models behind one
@@ -115,7 +116,7 @@ question honestly: does the foundation actually generalise?
   get hand-tuned instead of learned. DiffBio replaces them with differentiable relaxations (soft
   quality filtering, temperature-softmax pileup, continuous Smith-Waterman), so variant calling,
   single-cell, RNA-seq, multi-omics and perturbation pipelines become one differentiable function
-  you can optimize against a downstream objective. 40+ operators, 6 named pipelines.
+  you can optimize against a downstream objective. 90 differentiable operators, 7 named pipelines.
 
 - **[DiffAV](https://github.com/avitai/DiffAV)** makes autonomous-driving safety evaluation
   differentiable. A physics-constrained (bicycle-model) diffusion world-model predicts multi-agent
