@@ -50,18 +50,18 @@ none of the others, and is the cleanest place to start.
 
 ## Install
 
-Versions are the latest releases as of 2026-12-14, and every count below was measured against
-them rather than copied forward.
+Badges track live PyPI releases automatically, and every count below was measured directly against
+the repositories rather than copied forward.
 
 | Repo | Install | Latest | What it is |
 |---|---|---|---|
-| [substrax](https://github.com/avitai/substrax) | `pip install substrax` | 0.1.45 | Training plumbing: process setup, device discovery and sharding, checkpointing, stopping rules, run logging. The bottom of the chain. |
-| [calibrax](https://github.com/avitai/calibrax) | `pip install calibrax` | 0.1.31 | 169 metrics across 22 domains, plus FLOPs, roofline, and energy profiling. The measurement layer. |
-| [datarax](https://github.com/avitai/datarax) | `pip install datarax` | 0.1.19 | Differentiable data pipelines. Gradients flow through preprocessing. |
-| [artifex](https://github.com/avitai/artifex) | `pip install avitai-artifex` | 0.1.20 | Modular generative modeling. Note the package name: bare `artifex` on PyPI is an unrelated project. |
-| [opifex](https://github.com/avitai/opifex) | `pip install opifex` | 0.2.22 | Unified scientific ML. The capstone. |
-| [DiffBio](https://github.com/avitai/DiffBio) | `pip install diffbio` | 0.1.14 | End-to-end differentiable bioinformatics pipelines. |
-| [DiffAV](https://github.com/avitai/DiffAV) | `pip install diffav` | 0.1.2 | Physics-informed, RL-aligned autonomous-driving safety evaluation. |
+| [substrax](https://github.com/avitai/substrax) | `pip install substrax` | [![PyPI](https://img.shields.io/pypi/v/substrax)](https://pypi.org/project/substrax/) | Training plumbing: process setup, device discovery and sharding, checkpointing, stopping rules, run logging. The bottom of the chain. |
+| [calibrax](https://github.com/avitai/calibrax) | `pip install calibrax` | [![PyPI](https://img.shields.io/pypi/v/calibrax)](https://pypi.org/project/calibrax/) | 169 metrics across 22 domains, plus FLOPs, roofline, and energy profiling. The measurement layer. |
+| [datarax](https://github.com/avitai/datarax) | `pip install datarax` | [![PyPI](https://img.shields.io/pypi/v/datarax)](https://pypi.org/project/datarax/) | Differentiable data pipelines. Gradients flow through preprocessing. |
+| [artifex](https://github.com/avitai/artifex) | `pip install avitai-artifex` | [![PyPI](https://img.shields.io/pypi/v/avitai-artifex)](https://pypi.org/project/avitai-artifex/) | Modular generative modeling. Note the package name: bare `artifex` on PyPI is an unrelated project. |
+| [opifex](https://github.com/avitai/opifex) | `pip install opifex` | [![PyPI](https://img.shields.io/pypi/v/opifex)](https://pypi.org/project/opifex/) | Unified scientific ML. The capstone. |
+| [DiffBio](https://github.com/avitai/DiffBio) | `pip install diffbio` | [![PyPI](https://img.shields.io/pypi/v/diffbio)](https://pypi.org/project/diffbio/) | End-to-end differentiable bioinformatics pipelines. |
+| [DiffAV](https://github.com/avitai/DiffAV) | `pip install diffav` | [![PyPI](https://img.shields.io/pypi/v/diffav)](https://pypi.org/project/diffav/) | Physics-informed, RL-aligned autonomous-driving safety evaluation. |
 
 The whole foundation in one line:
 
